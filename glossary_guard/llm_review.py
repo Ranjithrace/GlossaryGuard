@@ -18,7 +18,7 @@ def review_translation(
     asks for JSON so the UI can present the review consistently.
     """
     client = OpenAI()
-    model = os.getenv("OPENAI_MODEL", "gpt-6.2-astra")
+    model = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 
     prompt = {
         "task": "Review a translation for meaning preservation, terminology consistency, and fluency.",
