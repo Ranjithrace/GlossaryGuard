@@ -1,0 +1,5 @@
+[
+  {"source": "machine learning", "target": "apprentissage automatique"},
+  {"source": "user interface", "target": "interface utilisateur"},
+  {"source": "training data", "target": "données d’entraînement"}
+]
