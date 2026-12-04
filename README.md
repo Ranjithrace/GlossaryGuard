@@ -61,7 +61,7 @@ The glossary checker works without an API key. To enable the LLM review, set an 
 
 ```powershell
 $env:OPENAI_API_KEY="your-key"
-$env:OPENAI_MODEL="gpt-6.2-astra"
+$env:OPENAI_MODEL="gpt-6-luna"
 ```
 
 Do **not** commit API keys to GitHub.
