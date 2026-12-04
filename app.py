@@ -103,12 +103,36 @@ if not api_key_available:
 
 if st.button("Run LLM review", disabled=not api_key_available or bool(glossary_errors)):
     with st.spinner("Reviewing translation..."):
-        review = review_translation(
-            source_text,
-            translated_text,
-            [{"source": g.source, "target": g.target} for g in glossary],
-        )
-        st.session_state["review"] = review
+        try:
+            review = review_translation(
+                source_text,
+                translated_text,
+                [{"source": g.source, "target": g.target} for g in glossary],
+            )
+            st.session_state["review"] = review
+            st.session_state.pop("llm_error", None)
+        except Exception as exc:
+            message = str(exc)
+            if "no credits remaining" in message.lower() or "429" in message:
+                friendly = (
+                    "LLM review is unavailable because the API account has no remaining credits. "
+                    "The deterministic glossary checker still works normally."
+                )
+            elif "incorrect api key" in message.lower() or "401" in message:
+                friendly = (
+                    "LLM review is unavailable because the API key was rejected. "
+                    "Check OPENAI_API_KEY and restart the app."
+                )
+            else:
+                friendly = (
+                    "LLM review could not be completed. "
+                    "The deterministic glossary checker still works normally."
+                )
+            st.session_state["llm_error"] = friendly
+
+llm_error = st.session_state.get("llm_error")
+if llm_error:
+    st.warning(llm_error)
 
 review = st.session_state.get("review")
 if review:
