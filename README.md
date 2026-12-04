@@ -26,7 +26,7 @@ The included example intentionally contains translation inconsistencies:
 
 The deterministic checker reports a **33.3% terminology score (1/3)**. The optional LLM reviewer can then identify broader terminology, meaning, fluency or omission issues.
 
-> A UI screenshot is included in the repository demo assets.
+![GlossaryGuard demo](assets/git.png)
 
 ## Tech stack
 
