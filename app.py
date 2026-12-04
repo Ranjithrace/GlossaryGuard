@@ -26,7 +26,7 @@ with st.sidebar:
     )
     st.divider()
     st.write("LLM review uses `OPENAI_API_KEY` from your environment.")
-    model_name = os.getenv("OPENAI_MODEL", "gpt-6.2-astra")
+    model_name = os.getenv("OPENAI_MODEL", "gpt-6-luna")
     st.code(f"OPENAI_MODEL={model_name}")
 
 
